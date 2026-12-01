@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D concept demos — Yahya El Hmidi</title>
+  <meta name="description" content="Interactive three.js concept demos of Empordà venues and hospitality, built from public information. Not client work.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230b0d10' width='100' height='100'/><text y='.85em' x='12' font-size='78'>3</text></svg>">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --card: #14181e;
+      --card-hover: #1a2028;
+      --ink: #e8eaee;
+      --muted: #9aa3af;
+      --line: #2a313c;
+      --accent: #d4c4a8;
+      --accent-ink: #0b0d10;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { margin-bottom: 40px; }
+    p.kicker {
+      margin: 0 0 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 650; letter-spacing: -0.03em; }
+    .lede { max-width: 640px; color: var(--muted); margin: 0; font-size: 1.05rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    article img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #0a0c0f;
+      display: block;
+    }
+    .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    h2 { margin: 0; font-size: 1.2rem; font-weight: 650; }
+    .place { margin: 0; color: var(--accent); font-size: 0.85rem; }
+    .desc { margin: 0 0 auto; color: var(--muted); font-size: 0.95rem; }
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      align-self: flex-start;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 650;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    footer {
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+    footer a { color: var(--accent); }
+    .note {
+      margin: 0 0 28px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      background: #10141a;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Yahya El Hmidi</p>
+      <h1>Interactive 3D concept demos</h1>
+      <p class="lede">Browser-based three.js tours for venues and hospitality in the Empordà. Open any card to walk the scene. No install needed.</p>
+    </header>
+    <p class="note">These are concept demos I built from publicly available information. They are not official sites and do not represent paid client work.</p>
+    <div class="grid">
+      <article>
+        <img src="screenshots/mas-jofre.png" alt="Aerial 3D view of Mas Jofre among Empordà fields">
+        <div class="body">
+          <p class="place">Pals · Empordà</p>
+          <h2>Mas Jofre</h2>
+          <p class="desc">A 3D wedding and events tour: guest counts, garden or hall layouts, lighting, and walkable viewpoints.</p>
+          <a class="btn" href="mas-jofre/">Open live demo</a>
+        </div>
+      </article>
+      <article>
+        <img src="screenshots/mas-xibeques.png" alt="Aerial 3D view of Mas Xibeques estate">
+        <div class="body">
+          <p class="place">Bàscara · Empordà</p>
+          <h2>Mas Xibeques</h2>
+          <p class="desc">A weekend-wedding walkthrough, from ceremony and banquet to the pool, lake and guest rooms.</p>
+          <a class="btn" href="mas-xibeques/">Open live demo</a>
+        </div>
+      </article>
+      <article>
+        <img src="screenshots/horta-rahola.png" alt="3D view of Hotel Horta d'en Rahola above Cadaqués">
+        <div class="body">
+          <p class="place">Cadaqués</p>
+          <h2>Hotel Horta d'en Rahola</h2>
+          <p class="desc">A small hotel tour over Cadaqués: garden, pool, interiors and a typical room.</p>
+          <a class="btn" href="horta-rahola/">Open live demo</a>
+        </div>
+      </article>
+      <article>
+        <img src="screenshots/mas-gelabert.png" alt="3D view of Mas Gelabert with banquet tent">
+        <div class="body">
+          <p class="place">Pals · Costa Brava</p>
+          <h2>Mas Gelabert</h2>
+          <p class="desc">An events layout demo with banquet setup, ceremony area and lighting around the masía.</p>
+          <a class="btn" href="mas-gelabert/">Open live demo</a>
+        </div>
+      </article>
+      <article>
+        <img src="screenshots/prime-palau.png" alt="3D view of the Prime Palau townhouses">
+        <div class="body">
+          <p class="place">Palau-saverdera</p>
+          <h2>Prime Palau</h2>
+          <p class="desc">A residential concept demo: six townhouses you can inspect by unit, with interiors and shared amenities.</p>
+          <a class="btn" href="prime-palau/">Open live demo</a>
+        </div>
+      </article>
+    </div>
+    <footer>
+      Built by <a href="https://github.com/yahya-cblfe">Yahya El Hmidi</a>. Source and README: <a href="https://github.com/yahya-cblfe/demos-3d">github.com/yahya-cblfe/demos-3d</a>.
+    </footer>
+  </div>
+</body>
+</html>
