@@ -1,0 +1,178 @@
+{
+ "generated": "2026-11-27T16:54:16.458Z",
+ "placeholders": [],
+ "orbit": {
+  "day": {
+   "frames": 36,
+   "widths": [
+    1600,
+    960
+   ]
+  },
+  "dusk": {
+   "frames": 36,
+   "widths": [
+    1600,
+    960
+   ]
+  },
+  "day_p": {
+   "frames": 36,
+   "widths": [
+    810
+   ]
+  },
+  "dusk_p": {
+   "frames": 36,
+   "widths": [
+    810
+   ]
+  }
+ },
+ "panos": {
+  "salon": {
+   "day_a": true,
+   "day_b": true,
+   "dusk_a": true,
+   "dusk_b": true
+  },
+  "entrada": {
+   "day_a": true,
+   "day_b": true,
+   "dusk_a": true,
+   "dusk_b": true
+  },
+  "dormitorio": {
+   "day_a": true,
+   "day_b": true,
+   "dusk_a": true,
+   "dusk_b": true
+  },
+  "bano": {
+   "day_a": true,
+   "day_b": true,
+   "dusk_a": true,
+   "dusk_b": true
+  },
+  "porche": {
+   "day_a": true,
+   "day_b": true,
+   "dusk_a": true,
+   "dusk_b": true
+  }
+ },
+ "stills": [
+  {
+   "name": "01_exterior_dusk",
+   "w": [
+    1920,
+    1280,
+    800
+   ],
+   "m": [
+    1080,
+    720
+   ],
+   "ratio": 1.7777777777777777
+  },
+  {
+   "name": "02_pool_porch_day",
+   "w": [
+    1920,
+    1280,
+    800
+   ],
+   "m": [
+    1080,
+    720
+   ],
+   "ratio": 1.7777777777777777
+  },
+  {
+   "name": "03_living_kitchen_day",
+   "w": [
+    1920,
+    1280,
+    800
+   ],
+   "m": [
+    1080,
+    720
+   ],
+   "ratio": 1.7777777777777777
+  },
+  {
+   "name": "04_main_bedroom_day",
+   "w": [
+    1920,
+    1280,
+    800
+   ],
+   "m": [
+    1080,
+    720
+   ],
+   "ratio": 1.7777777777777777
+  },
+  {
+   "name": "05_bathroom_day",
+   "w": [
+    1920,
+    1280,
+    800
+   ],
+   "m": [
+    1080,
+    720
+   ],
+   "ratio": 1.7777777777777777
+  },
+  {
+   "name": "06_aerial_day",
+   "w": [
+    1920,
+    1280,
+    800
+   ],
+   "m": [
+    1080,
+    720
+   ],
+   "ratio": 1.7777777777777777
+  },
+  {
+   "name": "07_living_dusk_b",
+   "w": [
+    1920,
+    1280,
+    800
+   ],
+   "m": [
+    1080,
+    720
+   ],
+   "ratio": 1.7777777777777777
+  },
+  {
+   "name": "08_entrance_dusk",
+   "w": [
+    1920,
+    1280,
+    800
+   ],
+   "m": [
+    1080,
+    720
+   ],
+   "ratio": 1.7777777777777777
+  }
+ ],
+ "swatches": {
+  "a": [],
+  "b": []
+ },
+ "video": {
+  "src": "video/walkthrough.mp4",
+  "poster": "video/poster.jpg"
+ }
+}

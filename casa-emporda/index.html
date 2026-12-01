@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#efeae1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d1b18%27/%3E%3Cpath d=%27M6 22V13l10-6 10 6v9z%27 fill=%27none%27 stroke=%27%23efe7da%27 stroke-width=%272%27/%3E%3C/svg%3E" />
+    <title>Casa Empordà · Concepto — Demo conceptual no oficial</title>
+  <meta name="description" content="Demo conceptual no oficial: vivienda unifamiliar de obra nueva en el Empordà, renderizada en 3D antes de construirse." />
+  <script type="module" crossorigin src="./assets/index-D7Zt-TO1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DZB2Zz82.css">
+</head>
+<body>
+  <a class="skip" href="#casa" data-i18n="skip">Saltar al contenido</a>
+  <header class="top" id="top">
+    <a class="brand" href="#hero" aria-label="Inicio"><span class="brand-name" data-brand></span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#casa" data-i18n="navHouse"></a>
+      <a href="#estancias" data-i18n="navRooms"></a>
+      <a href="#imagenes" data-i18n="navGallery"></a>
+      <a href="#promotoras" data-i18n="navPromoters"></a>
+    </nav>
+    <div class="top-right">
+      <span class="demo-mark" data-i18n="demoMark"></span>
+      <div class="seg lang" role="group" data-i18n-aria="langLabel">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="ca" aria-pressed="false">CA</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-stage">
+        <canvas class="orbit" tabindex="0" role="img" aria-label="Vista exterior de la casa; arrastre o use las flechas para girar"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="label hero-kicker" data-i18n="heroKicker"></p>
+          <h1 class="display hero-title"><span class="line"><span data-brand-name></span></span><span class="line it"><em data-brand-suffix></em></span></h1>
+          <p class="hero-lead" data-i18n="heroLead"></p>
+        </div>
+        <div class="hero-ui">
+          <div class="hero-hint label"><span class="drag-glyph" aria-hidden="true">⟷</span> <span data-hint></span></div>
+          <div class="hero-meta label"><span data-i18n="frame"></span> <span class="frame-no">000</span>/<span class="frame-n">072</span> · <span class="coords"></span></div>
+          <div class="seg light" role="group" data-i18n-aria="light">
+            <button type="button" data-mode="day" aria-pressed="true" data-i18n="day"></button>
+            <button type="button" data-mode="dusk" aria-pressed="false" data-i18n="dusk"></button>
+          </div>
+        </div>
+        <div class="hero-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section class="numbers section" id="casa">
+      <p class="label reveal" data-i18n="numbersLabel"></p>
+      <p class="statement reveal" data-i18n="numbersStatement"></p>
+      <dl class="facts"></dl>
+    </section>
+
+    <section class="rooms section" id="estancias">
+      <div class="rooms-head">
+        <p class="label reveal" data-i18n="roomsLabel"></p>
+        <h2 class="display h2 reveal" data-i18n="roomsTitle"></h2>
+        <p class="lead reveal" data-i18n="roomsLead"></p>
+      </div>
+      <div class="room-tabs" role="tablist" aria-label="Estancias"></div>
+      <div class="viewer">
+        <div class="pano" tabindex="0" role="application" data-i18n-aria="panoAlt">
+          <div class="hotspots"></div>
+          <div class="pano-room display"></div>
+          <div class="pano-loading label" aria-live="polite"></div>
+          <div class="pano-ctrl">
+            <div class="seg light" role="group" data-i18n-aria="light">
+              <button type="button" data-mode="day" aria-pressed="true" data-i18n="day"></button>
+              <button type="button" data-mode="dusk" aria-pressed="false" data-i18n="dusk"></button>
+            </div>
+            <button type="button" class="gyro-btn label" hidden data-i18n="gyro"></button>
+          </div>
+          <noscript><p>JavaScript is required for the 360° viewer.</p></noscript>
+        </div>
+        <aside class="plan-col">
+          <div class="plan-head"><span class="label" data-i18n="planTitle"></span><span class="label here-label"><i class="dot" aria-hidden="true"></i><span data-i18n="youAreHere"></span></span></div>
+          <div class="plan-wrap"></div>
+        </aside>
+      </div>
+      <div class="finishes">
+        <div class="finishes-copy">
+          <p class="label" data-i18n="finishLabel"></p>
+          <p class="small" data-i18n="finishLead"></p>
+        </div>
+        <div class="finish-cards" role="radiogroup" data-i18n-aria="finish"></div>
+      </div>
+    </section>
+
+    <section class="gallery section" id="imagenes">
+      <div class="gallery-head">
+        <p class="label reveal" data-i18n="galleryLabel"></p>
+        <h2 class="display h2 reveal" data-i18n="galleryTitle"></h2>
+      </div>
+      <div class="gallery-flow"></div>
+    </section>
+
+    <section class="film section" id="pelicula">
+      <div class="film-head">
+        <p class="label reveal" data-i18n="videoLabel"></p>
+        <h2 class="display h2 reveal" data-i18n="videoTitle"></h2>
+        <p class="lead reveal" data-i18n="videoLead"></p>
+      </div>
+      <div class="film-frame reveal"></div>
+    </section>
+
+    <section class="pitch section" id="promotoras">
+      <div class="pitch-head">
+        <p class="label reveal" data-i18n="pitchLabel"></p>
+        <h2 class="display h2 reveal" data-i18n="pitchTitle"></h2>
+        <p class="lead reveal" data-i18n="pitchLead"></p>
+      </div>
+      <ol class="pitch-list">
+        <li class="reveal"><span class="idx">01</span><h3 data-i18n="pitch1t"></h3><p data-i18n="pitch1"></p></li>
+        <li class="reveal"><span class="idx">02</span><h3 data-i18n="pitch2t"></h3><p data-i18n="pitch2"></p></li>
+        <li class="reveal"><span class="idx">03</span><h3 data-i18n="pitch3t"></h3><p data-i18n="pitch3"></p></li>
+        <li class="reveal"><span class="idx">04</span><h3 data-i18n="pitch4t"></h3><p data-i18n="pitch4"></p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-big display"><span data-brand-name></span><em data-brand-suffix></em></div>
+    <div class="foot-grid">
+      <div><p class="label" data-i18n="footerContact"></p><p class="foot-contact" data-contact></p></div>
+      <div><p class="label" data-i18n="footerMade"></p><p data-author></p></div>
+      <div class="foot-legal"><p class="label" data-i18n="demoMark"></p><p class="small" data-i18n="footerLegal"></p><p class="small ph-note" hidden data-i18n="placeholderNote"></p></div>
+    </div>
+  </footer>
+</body>
+</html>
