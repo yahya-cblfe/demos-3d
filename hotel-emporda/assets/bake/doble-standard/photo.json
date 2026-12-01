@@ -1,0 +1,152 @@
+{
+  "check": {
+    "meshes": 444,
+    "triangles": 162998,
+    "charts": 2582,
+    "layout": "33105921"
+  },
+  "size": 2048,
+  "photos": [
+    "desk-2",
+    "bed-1",
+    "bed-2",
+    "bed-3",
+    "entrance-1",
+    "bed-4"
+  ],
+  "gains": [
+    1.03852,
+    0.98752,
+    1.03698,
+    0.94672,
+    1.00674,
+    0.98657
+  ],
+  "coveredPct": 3.2,
+  "meshes": 84,
+  "surfaces": [
+    {
+      "kind": "wall",
+      "meshes": 7,
+      "texels": 631684,
+      "covered": 52801,
+      "coveredPct": 8.4
+    },
+    {
+      "kind": "floor",
+      "meshes": 6,
+      "texels": 576668,
+      "covered": 3343,
+      "coveredPct": 0.6
+    },
+    {
+      "kind": "ceiling",
+      "meshes": 2,
+      "texels": 235750,
+      "covered": 1717,
+      "coveredPct": 0.7
+    },
+    {
+      "kind": "block",
+      "meshes": 1,
+      "texels": 81454,
+      "covered": 0,
+      "coveredPct": 0
+    },
+    {
+      "kind": "wainscot",
+      "meshes": 6,
+      "texels": 72158,
+      "covered": 2281,
+      "coveredPct": 3.2
+    },
+    {
+      "kind": "tvUnit",
+      "meshes": 9,
+      "texels": 62756,
+      "covered": 0,
+      "coveredPct": 0
+    },
+    {
+      "kind": "wardrobe",
+      "meshes": 7,
+      "texels": 60954,
+      "covered": 0,
+      "coveredPct": 0
+    },
+    {
+      "kind": "woodScreen",
+      "meshes": 18,
+      "texels": 56016,
+      "covered": 0,
+      "coveredPct": 0
+    },
+    {
+      "kind": "bathtub",
+      "meshes": 8,
+      "texels": 47794,
+      "covered": 180,
+      "coveredPct": 0.4
+    },
+    {
+      "kind": "panel",
+      "meshes": 1,
+      "texels": 22884,
+      "covered": 0,
+      "coveredPct": 0
+    },
+    {
+      "kind": "nightstand",
+      "meshes": 10,
+      "texels": 17600,
+      "covered": 715,
+      "coveredPct": 4.1
+    },
+    {
+      "kind": "bench",
+      "meshes": 2,
+      "texels": 7798,
+      "covered": 184,
+      "coveredPct": 2.4
+    },
+    {
+      "kind": "doorCasing",
+      "meshes": 4,
+      "texels": 7432,
+      "covered": 0,
+      "coveredPct": 0
+    },
+    {
+      "kind": "desk",
+      "meshes": 1,
+      "texels": 4792,
+      "covered": 0,
+      "coveredPct": 0
+    },
+    {
+      "kind": "railing",
+      "meshes": 1,
+      "texels": 2368,
+      "covered": 0,
+      "coveredPct": 0
+    },
+    {
+      "kind": "radiator",
+      "meshes": 1,
+      "texels": 1280,
+      "covered": 0,
+      "coveredPct": 0
+    }
+  ],
+  "skipped": {
+    "moving": 88,
+    "screen": 1,
+    "mirror": 2,
+    "curved": 269,
+    "other": 0
+  },
+  "fill": {
+    "push": 0,
+    "feather": 84
+  }
+}

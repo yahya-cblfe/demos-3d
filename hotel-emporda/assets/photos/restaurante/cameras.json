@@ -1,0 +1,54 @@
+{
+ "room": "restaurante",
+ "frame": "rooms/restaurante.js axes; gauge and scale as stated in docs/measurements/restaurante.md",
+ "cameras": {
+  "fireplace-1": {
+   "photo": "assets/photos/restaurante/fireplace-1.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    1.9617,
+    1.1662,
+    5.6498
+   ],
+   "look": [
+    1.923,
+    1.1662,
+    6.649
+   ],
+   "up": [
+    -0.00122,
+    1,
+    -0.00005
+   ],
+   "yawDeg": -2.218,
+   "rollDeg": -0.07,
+   "f": 1466.44,
+   "cx": 650,
+   "cy": 383.12,
+   "rmsPx": 0.81,
+   "residuals": 25,
+   "three": {
+    "fov": 36.7341,
+    "fullW": 1300,
+    "fullH": 973.76,
+    "offsetX": 0,
+    "offsetY": 103.76
+   },
+   "plainView": {
+    "pos": [
+     1.96,
+     1.159,
+     5.688
+    ],
+    "look": [
+     1.864,
+     1.076,
+     8.185
+    ],
+    "fov": 33.34,
+    "rmsPx": 1.2
+   }
+  }
+ }
+}

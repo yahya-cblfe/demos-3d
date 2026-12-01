@@ -17,6 +17,7 @@ The easiest way to view the work is the gallery (screenshots + one-click demos):
 | [Hotel Horta d'en Rahola](https://yahya-cblfe.github.io/demos-3d/horta-rahola/) | Cadaqués | [Open live demo](https://yahya-cblfe.github.io/demos-3d/horta-rahola/) | [![Hotel Horta d'en Rahola](screenshots/horta-rahola.png)](https://yahya-cblfe.github.io/demos-3d/horta-rahola/) |
 | [Mas Gelabert](https://yahya-cblfe.github.io/demos-3d/mas-gelabert/) | Pals, Costa Brava | [Open live demo](https://yahya-cblfe.github.io/demos-3d/mas-gelabert/) | [![Mas Gelabert](screenshots/mas-gelabert.png)](https://yahya-cblfe.github.io/demos-3d/mas-gelabert/) |
 | [Prime Palau](https://yahya-cblfe.github.io/demos-3d/prime-palau/) | Palau-saverdera | [Open live demo](https://yahya-cblfe.github.io/demos-3d/prime-palau/) | [![Prime Palau](screenshots/prime-palau.png)](https://yahya-cblfe.github.io/demos-3d/prime-palau/) |
+| [Hotel Empordà](https://yahya-cblfe.github.io/demos-3d/hotel-emporda/) | Figueres, Alt Empordà | [Open live demo](https://yahya-cblfe.github.io/demos-3d/hotel-emporda/) | [![Hotel Empordà](screenshots/hotel-emporda.png)](https://yahya-cblfe.github.io/demos-3d/hotel-emporda/) |
 
 Each demo is a self-contained static page (HTML + JavaScript + vendored three.js). Drag to orbit, use the on-screen viewpoints, and toggle layout or lighting where the UI offers it.
 

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script>/* demos-3d copy: the folder root opens the hotel site, as vercel.json did */ if (!location.search && !location.hash) location.replace('site/');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doble Standard 3D · Hotel Empordà</title>
+<meta name="description" content="Recorrido 3D interactivo de la habitación Doble Standard del Hotel Empordà.">
+<link rel="icon" href="data:,">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+<style>
+  /* fonts are self-hosted (three.js r170 is in vendor/ too): no third-party requests */
+  @font-face { font-family: 'Assistant'; font-weight: 200 800; font-display: swap; src: url(vendor/fonts/assistant-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-weight: 600; font-display: swap; src: url(vendor/fonts/cormorant-garamond-600-latin.woff2) format('woff2'); }
+  :root {
+    --gold: #b8975f;
+    --gold-hi: #cbab73;
+    --ink: #1d1814;
+    --panel: rgba(24, 19, 15, 0.62);
+    --panel-solid: #221c17;
+    --line: rgba(255, 255, 255, 0.14);
+    --text: #f6f1e9;
+    --muted: #cfc4b3;
+    --bg: radial-gradient(120% 90% at 50% 20%, #f4efe7 0%, #e3d9c9 60%, #cfc2ad 100%);
+    --gutter: 16px;
+    --font: 'Assistant', system-ui, sans-serif;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e8dfd1; color: var(--text); font-family: var(--font); -webkit-tap-highlight-color: transparent; }
+  #app { position: fixed; inset: 0; background: var(--bg); }
+  #stage { position: absolute; inset: 0; isolation: isolate; }   /* its own layer: the photo inside it stays under the page's buttons */
+  #stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  /* the hotel's real photo of the viewpoint the visitor has just arrived at: the picture alone, over the stage */
+  #viewPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; pointer-events: none; z-index: 2; background: #14110e; user-select: none; }
+  #viewPhoto.in { opacity: 1; }
+  @media (orientation: portrait) { #viewPhoto { object-fit: contain; } }
+  #viewPhotoTag { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 6; padding: 6px 12px; border-radius: 999px; background: rgba(20,17,14,.62); color: #f3ede4; font-size: 12.5px; letter-spacing: .01em; opacity: 0; transition: opacity .35s; pointer-events: none; white-space: nowrap; }
+  body.viewphoto #viewPhotoTag { opacity: 1; }
+  body.viewphoto #hotspots, body.viewphoto .hint { opacity: 0; pointer-events: none; }
+  /* phones: the thumb stick that walks */
+  #stick { position: absolute; z-index: 7; left: max(18px, env(safe-area-inset-left)); bottom: calc(max(18px, env(safe-area-inset-bottom)) + 74px); width: 124px; height: 124px; border-radius: 50%; background: rgba(27,24,21,.28); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(4px); touch-action: none; display: grid; place-items: center; transition: background .2s; }
+  #stick[hidden] { display: none; }
+  #stick.on { background: rgba(27,24,21,.42); }
+  #stick i { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.82); box-shadow: 0 4px 14px rgba(0,0,0,.35); pointer-events: none; }
+  body.real #stick { display: none; }
+  #stage canvas:active { cursor: grabbing; }
+  button { font: inherit; color: inherit; }
+
+  /* top bar */
+  .top { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    padding: calc(env(safe-area-inset-top) + 14px) var(--gutter) 28px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(20,15,10,.36), rgba(20,15,10,.1) 60%, rgba(20,15,10,0)); }
+  .top > * { pointer-events: auto; }
+  .brand .hotel { font-family: var(--serif); font-size: 22px; line-height: 1; color: #f3e3c3; letter-spacing: .3px; text-shadow: 0 1px 6px rgba(20,15,10,.55); }
+  .brand .hotel small { display: block; font-family: var(--font); font-size: 10px; letter-spacing: 3px; color: var(--gold-hi); margin-top: 4px; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  .brand .room { margin-top: 8px; font-weight: 700; font-size: 17px; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+  .roomrow { position: relative; display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+  .roomrow .room { margin-top: 0; }
+  .roomBtn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .roomBtn[hidden] { display: none; }
+  .roomBtn svg { width: 16px; height: 16px; stroke: var(--text); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  .roomBtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .roomMenu { position: absolute; top: 36px; left: 0; min-width: 220px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 16px 40px rgba(0,0,0,.4); z-index: 6; }
+  .roomMenu[hidden] { display: none; }
+  .roomMenu a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .roomMenu a:hover { background: rgba(255,255,255,.08); }
+  .roomMenu a[aria-current="true"] { color: var(--gold-hi); }
+  .tg[hidden] { display: none; }
+  .brand .facts { font-size: 13px; color: #fff; opacity: .9; text-shadow: 0 1px 3px rgba(0,0,0,.6), 0 0 12px rgba(0,0,0,.35); }
+  .actions { display: flex; align-items: center; gap: 10px; }
+  .langs { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .langs button { border: 0; background: transparent; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .5px; cursor: pointer; color: var(--muted); }
+  .langs button[aria-pressed="true"] { background: var(--text); color: var(--ink); }
+  /* dark ink on gold, as on the hotel site: white on this gold is only 2.75:1 */
+  .cta { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); background: var(--gold);
+    border-radius: 999px; padding: 9px 20px; box-shadow: 0 6px 20px rgba(0,0,0,.25); transition: background .2s, transform .2s; }
+  .cta:hover { background: var(--gold-hi); transform: translateY(-1px); }
+  .cta .t { font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 14px; line-height: 1.1; }
+  .cta .s { font-size: 10.5px; opacity: .9; }
+
+  /* 3D | real photo switch */
+  .modesw { position: absolute; top: calc(env(safe-area-inset-top) + 14px); left: 50%; transform: translateX(-50%); display: flex; padding: 4px; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 3; }
+  .modesw button { border: 0; background: transparent; color: var(--text); font-weight: 700; font-size: 14px; padding: 8px 18px; border-radius: 999px; cursor: pointer; min-width: 64px; transition: background .2s, color .2s; }
+  .modesw button[aria-pressed="true"] { background: var(--gold); color: #fff; }
+  .modesw button[hidden] { display: none; }
+    background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; color: var(--muted); pointer-events: none; }
+
+  /* real photo layer */
+  #photo { position: absolute; inset: 0; background: #17120e; overflow: hidden; animation: fade .35s both; }
+  #photo[hidden] { display: none; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  #photoBg { position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(34px) brightness(.4) saturate(1.1); }
+  #pframe { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -46%); margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    width: min(1180px, calc(100% - 2 * var(--gutter) - 120px)); touch-action: pan-y; }
+  #pframe[hidden], #pgrid[hidden], #pmsg[hidden] { display: none; }
+  #photoImg { display: block; max-width: 100%; max-height: calc(100dvh - 250px); border-radius: 12px; box-shadow: 0 24px 70px rgba(0,0,0,.55); opacity: 0; transition: opacity .35s; user-select: none; -webkit-user-drag: none; }
+  #photoImg.in { opacity: 1; }
+  #pframe figcaption { display: flex; gap: 16px; justify-content: space-between; width: 100%; font-size: 13px; color: var(--muted); }
+  .pnav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel);
+    font-size: 28px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding-bottom: 4px; }
+  .pnav:hover { background: rgba(60, 48, 36, .85); }
+  .pnav.prev { left: var(--gutter); } .pnav.next { right: var(--gutter); }
+  #photo.single .pnav, #photo:has(#pframe[hidden]) .pnav { display: none; }
+  #pgrid { position: absolute; inset: 120px var(--gutter) 110px; overflow-y: auto; scrollbar-width: thin; }
+  #pgrid h3 { margin: 0 auto 12px; max-width: 1100px; font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: .4px; }
+  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; max-width: 1100px; margin: 0 auto; }
+  .thumbs button { position: relative; border: 0; padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer; background: #000; aspect-ratio: 3 / 2; }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s, opacity .3s; opacity: .92; }
+  .thumbs button:hover img { transform: scale(1.04); opacity: 1; }
+  .thumbs span { position: absolute; left: 8px; bottom: 8px; background: var(--panel-solid); font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+  #pmsg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; color: var(--muted); font-size: 16px; }
+  #pmsg button { margin-top: 10px; border: 0; background: var(--gold); color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+  body.real .toggles, body.real #hotspots, body.real .hint, body.real .card { display: none; }
+  body.real .note { visibility: hidden; }
+
+  /* toggles */
+  .toggles { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; }
+  .tg { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px; padding: 9px 14px 9px 11px; cursor: pointer; font-size: 13.5px; font-weight: 600; text-align: left; transition: background .2s; min-height: 40px; }
+  .tg:hover { background: rgba(40, 32, 25, .8); }
+  .tg svg { width: 18px; height: 18px; flex: none; stroke: var(--gold-hi); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tg.on svg { stroke: #ffd98f; }
+
+  /* viewpoint chips */
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px var(--gutter) calc(env(safe-area-inset-bottom) + 14px);
+    background: linear-gradient(to top, rgba(20,15,10,.32), rgba(20,15,10,0)); pointer-events: none; }
+  #views { display: flex; gap: 8px; justify-content: center; overflow-x: auto; scrollbar-width: none; pointer-events: auto; padding: 2px; }
+  #views::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+  .chip:hover { background: rgba(40, 32, 25, .8); }
+  .chip.on { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .note { text-align: center; font-size: 11px; color: rgba(255,255,255,.75); margin-top: 8px; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+
+  /* view switcher bar, shown while out on the terrace */
+  #picNav { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 96px); transform: translateX(-50%); display: flex; align-items: center; gap: 6px;
+    padding: 5px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.25); animation: fade .35s both; z-index: 2; }
+  #picNav[hidden] { display: none; }
+  .picArrow { width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: var(--text); font-size: 28px; line-height: 1;
+    display: grid; place-items: center; padding-bottom: 4px; cursor: pointer; transition: background .2s; flex: none; }
+  .picArrow:hover { background: var(--gold); }
+  #picNav .cap { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 190px; padding: 0 6px; text-align: center; }
+  #picNav .name { font-weight: 700; font-size: 14px; color: var(--text); white-space: nowrap; }
+  #picNav .credit { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  #picNav .dots { display: flex; gap: 5px; margin-top: 2px; }
+  #picNav .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.35); transition: background .3s; }
+  #picNav .dots i.on { background: var(--gold-hi); }
+  body.real #picNav { display: none; }
+
+  /* hotspots */
+  #hotspots { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .hs { position: absolute; left: 0; top: 0; border: 0; background: none; padding: 0; pointer-events: auto; cursor: pointer; transition: opacity .25s; }
+  .hs.off { opacity: 0; pointer-events: none; }
+  .hs .dot { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.92);
+    box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  /* attention ring: a few pulses when a hotspot appears, then still. An endless animation keeps the
+     graphics card redrawing the page at the screen's refresh rate (measured: 50-80 W on a 260 Hz
+     monitor with the 3D view idle). Only transform and opacity move, so the browser can do it cheaply. */
+  .hs .dot::before { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.7); opacity: 0;
+    animation: pulse 2.4s ease-out 4 both; }
+  .hs.off .dot::before { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .hs .dot::before { animation: none; } }
+  .hs .dot::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--gold); }
+  .hs.active .dot { background: var(--gold); }
+  .hs.active .dot::after { background: #fff; }
+  .hs .lbl { position: absolute; left: 22px; top: -13px; white-space: nowrap; background: var(--panel-solid); color: var(--text); font-size: 13px; font-weight: 600;
+    padding: 5px 10px; border-radius: 8px; opacity: 0; transform: translateX(-4px); transition: .2s; pointer-events: none; }
+  .hs:hover .lbl, .hs:focus-visible .lbl, .hs.active .lbl { opacity: 1; transform: none; }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .7; } 70% { transform: scale(1.95); opacity: 0; } 100% { transform: scale(1.95); opacity: 0; } }
+
+  /* info card */
+  .card { position: absolute; left: var(--gutter); bottom: 96px; width: min(340px, calc(100% - 2 * var(--gutter))); background: var(--panel-solid); border: 1px solid var(--line);
+    border-radius: 16px; padding: 18px 18px 16px; box-shadow: 0 18px 50px rgba(0,0,0,.4); opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; }
+  .card.open { opacity: 1; transform: none; }
+  .card h2 { margin: 0 34px 6px 0; font-size: 18px; line-height: 1.25; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .card .close { position: absolute; right: 10px; top: 10px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); cursor: pointer; font-size: 18px; line-height: 1; }
+  .card .act { margin-top: 14px; border: 0; background: var(--gold); color: #fff; font-weight: 700; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
+  .card .act:hover { background: var(--gold-hi); }
+  .amen { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; color: var(--muted); font-size: 14px; }
+  .amen li { padding-left: 20px; position: relative; line-height: 1.3; }
+  .amen li::before { content: ''; position: absolute; left: 2px; top: 4px; width: 9px; height: 5px; border-left: 2px solid var(--gold-hi); border-bottom: 2px solid var(--gold-hi); transform: rotate(-45deg); }
+  .amen.icons { gap: 2px 14px; }
+  .amen.icons li { padding-left: 0; }
+  .amen.icons li::before { display: none; }
+  .am { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 4px; margin: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; font-size: 14px; text-align: left; line-height: 1.25; }
+  button.am { cursor: pointer; }
+  button.am:hover, button.am:focus-visible { background: rgba(255,255,255,.07); color: var(--text); }
+  .am svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--gold-hi); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* hint + loader */
+  .hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; pointer-events: none; white-space: nowrap; transition: opacity .5s;
+    animation: hintIn .6s 1.6s both; }
+  .hint.gone { opacity: 0; animation: none; }
+  @keyframes hintIn { from { opacity: 0; } to { opacity: 1; } }
+  #loader { position: absolute; inset: 0; display: grid; place-items: center; background: #e8dfd1; color: #6b5a44; font-size: 15px; transition: opacity .6s; z-index: 5; }
+  #loader.gone { opacity: 0; pointer-events: none; }
+  #loader.gone .ring { animation: none; }
+  #loader .ring { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(184,151,95,.25); border-top-color: var(--gold); animation: spin 1s linear infinite; margin: 0 auto 12px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #fail { display: none; }
+
+  /* embed mode (?embed=1) */
+  #embedGate { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; touch-action: auto; cursor: pointer; background: transparent; border: 0; padding: 0; }
+  #embedGate span { pointer-events: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 22px; border-radius: 999px; background: var(--panel-solid); color: var(--text);
+    border: 1px solid var(--line); font-weight: 700; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  #embedX { position: absolute; z-index: 30; left: var(--gutter); top: 50%; margin-top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--panel-solid); font-size: 22px; line-height: 1; cursor: pointer; }
+  #embedGate[hidden], #embedX[hidden] { display: none; }
+
+  /* inside the hotel site (?host=site): the site has the wordmark and the languages; the viewer draws its own close X
+     (top right on a computer, top left on a phone), above the loader so a viewer that failed can still be closed */
+  html.hosted .brand .hotel, html.hosted #langs { display: none; }
+  html.hosted .top { padding-right: calc(var(--gutter) + 56px); }
+  #hostX { position: absolute; z-index: 40; top: calc(env(safe-area-inset-top) + 12px); right: var(--gutter); width: 44px; height: 44px; border-radius: 50%; padding: 0;
+    border: 1px solid rgba(255,255,255,.4); background: rgba(27,24,21,.8); color: #fff; font-size: 17px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  #hostX:hover { background: #000; }
+
+  /* mobile */
+  @media (max-width: 720px) {
+    .brand .hotel { font-size: 18px; }
+    .brand .room { font-size: 15px; margin-top: 6px; }
+    .cta { padding: 8px 14px; }
+    .cta .s { display: none; }
+    .langs button { padding: 5px 8px; }
+    .actions { flex-direction: column; align-items: flex-end; gap: 8px; }
+    .toggles { top: auto; transform: none; bottom: calc(env(safe-area-inset-bottom) + 88px); left: var(--gutter); right: var(--gutter); flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+    .toggles::-webkit-scrollbar { display: none; }
+    .tg { flex: none; font-size: 13px; padding: 8px 12px 8px 10px; }
+    #views { justify-content: flex-start; }
+    .card { left: var(--gutter); right: var(--gutter); width: auto; bottom: calc(env(safe-area-inset-bottom) + 140px); }
+    .brand { max-width: calc(100% - 150px); }
+    .brand .facts { font-size: 12.5px; line-height: 1.3; }
+    .modesw { top: calc(env(safe-area-inset-top) + 134px); }
+    .toggles { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+    #views { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+    .modesw button { padding: 7px 11px; font-size: 13px; min-width: 0; }
+    #pframe { width: calc(100% - 2 * var(--gutter)); transform: translate(-50%, -42%); }
+    #photoImg { max-height: calc(100dvh - 330px); }
+    .pnav { top: auto; bottom: calc(env(safe-area-inset-bottom) + 96px); transform: none; width: 42px; height: 42px; }
+    #pgrid { inset: 160px var(--gutter) 110px; }
+    .thumbs { grid-template-columns: 1fr 1fr; gap: 8px; }
+    #picNav { bottom: calc(env(safe-area-inset-bottom) + 142px); }
+    #picNav .cap { min-width: 150px; }
+    #picNav .credit { white-space: normal; max-width: 180px; }
+    .hint { white-space: normal; text-align: center; width: max-content; max-width: calc(100% - 2 * var(--gutter)); border-radius: 14px; }
+  }
+  /* A cleaner screen (owner, 13 Nov 2026: "too flooded"): the option buttons live behind one round button and
+     open as a short list beside it; a tap anywhere else closes it. Same on phone and computer. */
+  #tgMore { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; justify-content: center; padding: 0; z-index: 8; }
+  #tgMore svg { margin: 0; }
+  body.opts #tgMore { background: var(--gold, #b2935f); color: #fff; border-color: transparent; }
+  .toggles { right: calc(var(--gutter) + 58px); opacity: 0; pointer-events: none; transform: translateY(-50%) translateX(10px); transition: opacity .22s ease, transform .22s ease; z-index: 8; }
+  body.opts .toggles { opacity: 1; pointer-events: auto; transform: translateY(-50%); }
+  body.real #tgMore, body.viewphoto .hint { display: none; }
+  @media (max-width: 720px) {
+    #tgMore { top: auto; transform: none; bottom: calc(env(safe-area-inset-bottom) + 92px); }
+    .toggles { left: auto; right: var(--gutter); top: auto; bottom: calc(env(safe-area-inset-bottom) + 148px); flex-direction: column; align-items: flex-end; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; transform: translateY(10px); }
+    body.opts .toggles { transform: none; }
+    .note { display: none; }
+    html.hosted .top { padding-right: var(--gutter); padding-left: calc(var(--gutter) + 56px); }
+    #hostX { right: auto; left: max(var(--gutter), env(safe-area-inset-left)); top: calc(env(safe-area-inset-top) + 10px); }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage"><img id="viewPhoto" alt="" draggable="false"></div>
+  <div id="viewPhotoTag"></div>
+  <div id="hotspots"></div>
+  <div id="picNav" hidden>
+    <button class="picArrow prev" aria-label="Vista anterior">‹</button>
+    <div class="cap"><span class="name"></span><span class="credit"></span><span class="dots"></span></div>
+    <button class="picArrow next" aria-label="Vista siguiente">›</button>
+  </div>
+
+  <div id="photo" hidden>
+    <div id="photoBg"></div>
+    <figure id="pframe" hidden><img id="photoImg" alt="" draggable="false"><figcaption><span id="pcap"></span><span id="pcount"></span></figcaption></figure>
+    <button class="pnav prev" aria-label="Anterior">‹</button>
+    <button class="pnav next" aria-label="Siguiente">›</button>
+    <div id="pgrid" hidden></div>
+    <div id="pmsg" hidden><p></p><button></button></div>
+  </div>
+
+  <div class="modesw" id="modeSw" role="group" aria-label="3D / Foto real">
+    <button data-mode="3d" aria-pressed="true">3D</button>
+    <button data-mode="real" aria-pressed="false">Foto real</button>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="hotel">Hotel Empordà<small>★★★★ FIGUERES</small></div>
+      <div class="roomrow">
+        <div class="room" id="roomName">Doble Standard</div>
+        <button id="roomBtn" class="roomBtn" aria-haspopup="true" aria-expanded="false" aria-label="Habitaciones" hidden><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <nav id="roomMenu" class="roomMenu" hidden></nav>
+      </div>
+      <div class="facts" id="roomFacts">18 m²</div>
+    </div>
+    <div class="actions">
+      <div class="langs" id="langs" role="group" aria-label="Idioma">
+        <button data-lang="es" aria-pressed="true">ES</button>
+        <button data-lang="ca" aria-pressed="false">CA</button>
+        <button data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a id="book" class="cta" target="_blank" rel="noopener"><span class="t">Reservar</span><span class="s">Mejor precio garantizado</span></a>
+    </div>
+  </header>
+
+  <button class="tg" id="tgMore" type="button" aria-expanded="false" aria-label="Opciones"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></button>
+  <div class="toggles">
+    <button class="tg" id="tBeds"><svg viewBox="0 0 24 24"><path d="M3 18v-6.5A1.5 1.5 0 0 1 4.5 10h15a1.5 1.5 0 0 1 1.5 1.5V18M3 15h18M6 10V7.5A1.5 1.5 0 0 1 7.5 6h3A1.5 1.5 0 0 1 12 7.5V10M12 10V7.5A1.5 1.5 0 0 1 13.5 6h3A1.5 1.5 0 0 1 18 7.5V10"/></svg><span></span></button>
+    <button class="tg" id="tLights"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span></span></button>
+    <button class="tg" id="tNight"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span></span></button>
+    <button class="tg" id="tReal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg><span></span></button>
+    <button class="tg" id="tPhotos" hidden><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.4"/><path d="M8 6l1.5-2h5L16 6"/></svg><span></span></button>
+    <button class="tg" id="tView"><svg viewBox="0 0 24 24"><path d="M3 19l6-9 4 6 3-4 5 7z"/><circle cx="17" cy="6" r="2"/></svg><span></span></button>
+    <button class="tg" id="tAmen"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span></span></button>
+  </div>
+
+  <div class="bottom">
+    <nav id="views" aria-label="Puntos de vista"></nav>
+    <div class="note" id="note">Recreación 3D orientativa</div>
+  </div>
+
+  <div class="card" id="card" hidden role="dialog" aria-live="polite">
+    <button class="close" aria-label="Cerrar">×</button>
+    <h2></h2>
+    <div class="body"></div>
+    <button class="act" hidden></button>
+  </div>
+
+  <div class="hint" id="hint"></div>
+  <div id="stick" hidden aria-hidden="true"><i></i></div>
+  <div id="loader"><div><div class="ring"></div><div id="loadText">Preparando la habitación…</div></div></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    const T = { es: 'Toca para explorar', ca: 'Toca per explorar', en: 'Tap to explore' };
+    const root = document.documentElement;
+    const q = new URLSearchParams(location.search).get('lang');
+    if (T[q]) root.lang = q;
+    const app = document.getElementById('app');
+    const gate = document.createElement('button'); gate.id = 'embedGate'; gate.type = 'button'; gate.innerHTML = '<span></span>';
+    const x = document.createElement('button'); x.id = 'embedX'; x.type = 'button'; x.textContent = '×'; x.hidden = true;
+    const text = () => { const l = T[root.lang] ? root.lang : 'es'; gate.firstChild.textContent = T[l]; x.setAttribute('aria-label', { es: 'Soltar', ca: 'Deixar anar', en: 'Release' }[l]); };
+    const set = (on) => { gate.hidden = on; x.hidden = !on; };
+    gate.onclick = () => set(true); x.onclick = () => set(false);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !x.hidden) set(false); });
+    app.append(gate, x); text(); set(false);
+    new MutationObserver(text).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  }
+</script>
+<script>
+  // ?host=site: the viewer is inside the hotel site's dialog (site/site.js). It hides its wordmark and languages,
+  // draws its own close X, and asks the site to close it (the X, Escape) or to open another viewer (the room menu,
+  // src/engine.js) instead of navigating inside the frame, so the site's history gets no extra entries.
+  // Classic script, before the 3D: the X is there even if the viewer fails to load.
+  if (new URLSearchParams(location.search).get('host') === 'site') {
+    const root = document.documentElement;
+    root.classList.add('hosted');
+    const tell = (msg) => { if (parent !== window) parent.postMessage(msg, location.origin); };
+    window.__hostTell = tell;
+    const L = { es: 'Cerrar', ca: 'Tancar', en: 'Close' };
+    const x = document.createElement('button'); x.id = 'hostX'; x.type = 'button'; x.innerHTML = '<span aria-hidden="true">✕</span>';
+    const label = () => x.setAttribute('aria-label', L[root.lang] || L.es);
+    const q = new URLSearchParams(location.search).get('lang'); if (L[q]) root.lang = q;
+    label(); new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    x.onclick = () => tell({ type: 'close-tour' });
+    document.getElementById('app').append(x);
+    // Escape closes what is open inside the viewer first (the info card, the room menu, the options), then the viewer
+    addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const menu = document.getElementById('roomMenu'), more = document.getElementById('tgMore');
+      if (menu && !menu.hidden) { menu.hidden = true; document.getElementById('roomBtn')?.setAttribute('aria-expanded', 'false'); return; }
+      if (document.body.classList.contains('opts')) { document.body.classList.remove('opts'); more?.setAttribute('aria-expanded', 'false'); return; }
+      if (document.querySelector('#card.open')) return;   // src/engine.js closes the card on the same key
+      tell({ type: 'close-tour' });
+    });
+  }
+</script>
+<script type="module">
+  import { start } from './src/engine.js';
+  import { UI } from './src/i18n.js';
+  start().catch((err) => {
+    console.error(err);
+    const msg = String((err && err.message) || err);
+    const webgl = /WebGL/i.test(msg);
+    const box = document.getElementById('loadText');
+    // the language as the viewer picks it: ?lang=, then the browser's, then Spanish
+    const pick = (l) => (UI[l] ? l : null);
+    const ui = UI[pick(new URLSearchParams(location.search).get('lang')) || pick((navigator.language || 'es').slice(0, 2)) || 'es'];
+    box.textContent = webgl ? ui.failWebgl : ui.failLoad;
+    const detail = document.createElement('div');
+    detail.style.cssText = 'margin-top:10px;font-size:12px;opacity:.7;max-width:80vw;word-break:break-word';
+    detail.textContent = msg;
+    box.after(detail);
+  });
+</script>
+<script>
+  // the options button: opens the list of switches, any tap elsewhere closes it
+  (() => {
+    const b = document.getElementById('tgMore'); if (!b) return;
+    const set = (on) => { document.body.classList.toggle('opts', on); b.setAttribute('aria-expanded', String(on)); };
+    b.addEventListener('click', (e) => { e.stopPropagation(); set(!document.body.classList.contains('opts')); });
+    document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.toggles, #tgMore')) set(false); });
+  })();
+</script>
+</body>
+</html>

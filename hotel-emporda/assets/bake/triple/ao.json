@@ -1,0 +1,11 @@
+{
+ "check": {
+  "meshes": 351,
+  "triangles": 176338,
+  "charts": 2056,
+  "layout": "9edb366e"
+ },
+ "file": "ao.jpg",
+ "size": 2048,
+ "samples": 512
+}

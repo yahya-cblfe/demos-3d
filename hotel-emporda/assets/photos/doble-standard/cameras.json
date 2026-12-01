@@ -1,0 +1,330 @@
+{
+ "room": "doble-standard",
+ "frame": "rooms/doble-standard.js axes; gauge and scale as stated in docs/measurements/doble-standard.md",
+ "cameras": {
+  "desk-1": {
+   "photo": "assets/photos/doble-standard/desk-1.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    2.8536,
+    1.0499,
+    2.0839
+   ],
+   "look": [
+    2.2359,
+    1.0499,
+    2.8703
+   ],
+   "up": [
+    -0.00384,
+    0.99999,
+    -0.00302
+   ],
+   "yawDeg": -38.151,
+   "rollDeg": -0.28,
+   "f": 1116.54,
+   "cx": 650,
+   "cy": 448.87,
+   "rmsPx": 0.44,
+   "residuals": 19,
+   "three": {
+    "fov": 43.8019,
+    "fullW": 1300,
+    "fullH": 897.73,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "plainView": {
+    "pos": [
+     2.979,
+     1.051,
+     2.032
+    ],
+    "look": [
+     1.405,
+     1.081,
+     3.975
+    ],
+    "fov": 41.31,
+    "rmsPx": 1.02
+   }
+  },
+  "desk-2": {
+   "photo": "assets/photos/doble-standard/desk-2.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    2.6518,
+    1.1154,
+    4.5857
+   ],
+   "look": [
+    1.653,
+    1.1154,
+    4.5368
+   ],
+   "up": [
+    2e-05,
+    1,
+    -0.00048
+   ],
+   "yawDeg": -92.801,
+   "rollDeg": -0.027,
+   "f": 1060.57,
+   "cx": 650,
+   "cy": 287.11,
+   "rmsPx": 0.35,
+   "residuals": 15,
+   "three": {
+    "fov": 57.5864,
+    "fullW": 1300,
+    "fullH": 1165.78,
+    "offsetX": 0,
+    "offsetY": 295.78
+   },
+   "plainView": {
+    "pos": [
+     7.737,
+     1.136,
+     5.514
+    ],
+    "look": [
+     5.263,
+     1.011,
+     5.174
+    ],
+    "fov": 15.81,
+    "rmsPx": 0.39
+   }
+  },
+  "bed-1": {
+   "photo": "assets/photos/doble-standard/bed-1.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    3.2381,
+    1.1895,
+    2.0163
+   ],
+   "look": [
+    2.3848,
+    1.1895,
+    2.5377
+   ],
+   "up": [
+    -0.00627,
+    0.99993,
+    -0.01026
+   ],
+   "yawDeg": -58.573,
+   "rollDeg": -0.689,
+   "f": 1498.63,
+   "cx": 650,
+   "cy": 310.1,
+   "rmsPx": 0.75,
+   "residuals": 12,
+   "three": {
+    "fov": 40.972,
+    "fullW": 1300,
+    "fullH": 1119.8,
+    "offsetX": 0,
+    "offsetY": 249.8
+   },
+   "plainView": {
+    "pos": [
+     3.327,
+     1.109,
+     1.923
+    ],
+    "look": [
+     1.211,
+     0.96,
+     3.245
+    ],
+    "fov": 31.32,
+    "rmsPx": 1.45
+   }
+  },
+  "bed-2": {
+   "photo": "assets/photos/doble-standard/bed-2.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    3.3186,
+    1.343,
+    5.3659
+   ],
+   "look": [
+    2.5129,
+    1.343,
+    4.7736
+   ],
+   "up": [
+    -0.00552,
+    0.99996,
+    0.00751
+   ],
+   "yawDeg": -126.323,
+   "rollDeg": 0.534,
+   "f": 1144.52,
+   "cx": 650,
+   "cy": 368.61,
+   "rmsPx": 0.71,
+   "residuals": 13,
+   "three": {
+    "fov": 47.3146,
+    "fullW": 1300,
+    "fullH": 1002.78,
+    "offsetX": 0,
+    "offsetY": 132.78
+   },
+   "plainView": {
+    "pos": [
+     3.336,
+     1.326,
+     5.155
+    ],
+    "look": [
+     1.264,
+     1.194,
+     3.763
+    ],
+    "fov": 43.5,
+    "rmsPx": 1.35
+   }
+  },
+  "bed-3": {
+   "photo": "assets/photos/doble-standard/bed-3.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    3.0502,
+    1.0156,
+    5.3069
+   ],
+   "look": [
+    2.1856,
+    1.0156,
+    4.8043
+   ],
+   "up": [
+    0.00744,
+    0.99989,
+    -0.0128
+   ],
+   "yawDeg": -120.169,
+   "rollDeg": -0.848,
+   "f": 1710.25,
+   "cx": 650,
+   "cy": 371.04,
+   "rmsPx": 1.07,
+   "residuals": 12,
+   "three": {
+    "fov": 32.5288,
+    "fullW": 1300,
+    "fullH": 997.92,
+    "offsetX": 0,
+    "offsetY": 127.92
+   },
+   "plainView": {
+    "pos": [
+     3.169,
+     1.109,
+     5.534
+    ],
+    "look": [
+     1.06,
+     0.958,
+     4.2
+    ],
+    "fov": 26.52,
+    "rmsPx": 1.9
+   }
+  },
+  "entrance-1": {
+   "photo": "assets/photos/doble-standard/entrance-1.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    2.8777,
+    0.9888,
+    5.208
+   ],
+   "look": [
+    2.139,
+    0.9888,
+    4.534
+   ],
+   "up": [
+    0.00393,
+    0.99998,
+    -0.0043
+   ],
+   "yawDeg": -132.377,
+   "rollDeg": -0.334,
+   "f": 866.26,
+   "cx": 650,
+   "cy": 349.07,
+   "rmsPx": 1.53,
+   "residuals": 14,
+   "three": {
+    "fov": 62.0421,
+    "fullW": 1300,
+    "fullH": 1041.87,
+    "offsetX": 0,
+    "offsetY": 171.87
+   },
+   "plainView": {
+    "pos": [
+     2.981,
+     1.023,
+     5.339
+    ],
+    "look": [
+     1.161,
+     0.763,
+     3.645
+    ],
+    "fov": 50.95,
+    "rmsPx": 2.18
+   }
+  },
+  "bed-4": {
+   "photo": "assets/photos/doble-standard/bed-4.jpg",
+   "W": 1305,
+   "H": 870,
+   "pos": [
+    3.2381,
+    1.1895,
+    2.0163
+   ],
+   "look": [
+    2.3848,
+    1.1895,
+    2.5377
+   ],
+   "up": [
+    -0.00627,
+    0.99993,
+    -0.01026
+   ],
+   "yawDeg": -58.573,
+   "rollDeg": -0.689,
+   "f": 1498.63,
+   "cx": 652,
+   "cy": 310.1,
+   "rmsPx": 0.75,
+   "residuals": 12,
+   "three": {
+    "fov": 40.972,
+    "fullW": 1306,
+    "fullH": 1119.8,
+    "offsetX": 1.0,
+    "offsetY": 249.8
+   },
+   "plainView": null,
+   "note": "bed-4 is the same photograph as bed-1, recropped: bed-4 pixel = bed-1 pixel + (2, 0) (image correlation). Camera = bed-1 with cx + 2."
+  }
+ }
+}

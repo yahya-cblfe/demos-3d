@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Hotel Empordà · Figueres — míralo antes de llegar</title>
+<meta name="description" content="Hotel Empordà y restaurante El Motel, en Figueres. Mira el edificio levantarse, gira cada habitación en 3D y reserva directamente con el hotel.">
+<meta name="theme-color" content="#f4efe6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hotel Empordà">
+<meta property="og:title" content="Hotel Empordà · Figueres">
+<meta property="og:description" content="Hotel Empordà y restaurante El Motel, en Figueres. Gira cada habitación en 3D y reserva directamente con el hotel.">
+<meta property="og:image" content="media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La fachada del Hotel Empordà">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/icon-180.png">
+<!--
+  Hotel Empordà, new site, version 4 (14 Nov 2026). A proposal, not published.
+  Structure: index.html (markup, Spanish copy as the default), site.css, i18n.js (ca/en copy), site.js (behaviour).
+  Media: media/story/portrait/*.webp (the building's story, 100 frames from building.html?stage=1),
+  media/rooms/<id>/*.webp (36-frame turntables of each room's dollhouse, from index.html?room=<id>),
+  media/photos/** (the hotel's photos as 640/1200 px WebP). All captured by tools/capture-story.mjs.
+  Desktop plays the live 3D building behind the film; phones, touch screens and browsers without WebGL scrub the
+  frames on a canvas. The mode is chosen below, before the first paint, so the layout never jumps.
+-->
+<script>
+  (function () {
+    var d = document.documentElement, L = ['es', 'ca', 'en'], q = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('hotel-emporda-lang'); } catch (e) { /* storage blocked */ }
+    var l = L.indexOf(q) >= 0 ? q : L.indexOf(s) >= 0 ? s : 'es';
+    d.lang = l;
+    // another language than the Spanish in the markup: hold the paint until site.js has swapped the copy (at most 2.5 s)
+    if (l !== 'es') { d.classList.add('xl'); setTimeout(function () { d.classList.remove('xl'); }, 2500); }
+    var seq = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+    d.classList.add('js', seq ? 'seq' : 'live');
+    // the frames' window is the largest thing on a phone's first screen: fetch its first picture with the page
+    // (only in that mode: desktops never show it)
+    if (seq) { var k = document.createElement('link'); k.rel = 'preload'; k.as = 'image'; k.href = 'media/story/portrait/008.webp'; k.setAttribute('fetchpriority', 'high'); document.head.appendChild(k); }
+  })();
+</script>
+<link rel="preload" href="../vendor/fonts/assistant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../vendor/fonts/cormorant-garamond-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="i18n.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#habitaciones" data-t="skip">Saltar al contenido</a>
+<div id="bar" aria-hidden="true"></div>
+
+<header id="top">
+  <a class="brand" href="#inicio" aria-label="Hotel Empordà"><b>Hotel Empordà</b><small>Figueres · 1961</small></a>
+  <nav class="nav" aria-label="Secciones" data-t-aria="navLabel">
+    <a href="#habitaciones" data-t="navRooms">Habitaciones</a><a href="#motel">El Motel</a><a href="#lugar" data-t="navPlace">El lugar</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Idioma" data-t-aria="langLabel">
+    <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button><button type="button" data-lang="ca" aria-pressed="false" lang="ca">CA</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+  </div>
+  <a class="btn gold sm" data-book href="https://reservations.hotelemporda.com/hotelemporda.com/es/availability?1=1" rel="noopener" data-t="book">Reservar</a>
+</header>
+
+<main id="main">
+  <!-- 1. The film: the building drawn, raised, seen today and opened, played by the scroll -->
+  <section class="film" id="inicio" aria-labelledby="film-title">
+    <div class="stage" id="stage">
+      <div class="poster" aria-hidden="true"></div>
+      <div class="win" id="win">
+        <canvas id="seq" aria-hidden="true"></canvas>
+        <img class="first" src="media/story/portrait/008.webp" width="520" height="650" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="caps" id="caps">
+        <div class="cap opening on">
+          <h1 id="film-title"><span class="rise"><span>Hotel</span></span><span class="rise d1"><span>Empordà</span></span></h1>
+          <p class="sub" data-t="sub">Figueres · desde 1961</p>
+          <p class="cue"><span data-t="cue">Desliza y míralo levantarse</span><i></i></p>
+        </div>
+        <div class="cap"><p class="n" data-t="b1n">01 · El plano</p><h2 data-t="b1h">Todo empieza con un trazo</h2><p data-t="b1p">La planta del edificio, línea a línea, tal como la hemos reconstruido en 3D.</p></div>
+        <div class="cap"><p class="n" data-t="b2n">02 · La obra</p><h2 data-t="b2h">Planta a planta</h2><p data-t="b2p">Las plantas suben una tras otra. Dentro caben 42 habitaciones: 39 habitaciones y 3 suites.</p></div>
+        <div class="cap"><p class="n" data-t="b3n">03 · Hoy</p><h2 data-t="b3h">Tal como es hoy</h2><p data-t="b3p">El edificio como se ve hoy desde la calle, reconstruido en 3D a partir de sus fotos.</p></div>
+        <div class="cap"><p class="n" data-t="b4n">04 · Por dentro</p><h2 data-t="b4h">Ábrelo y elige dónde dormir</h2><p data-t="b4p">Las plantas se separan para que veas qué hay en cada una. Entra en el edificio y gíralo a tu aire.</p>
+          <button class="btn ink" type="button" data-tour="building"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span data-t="explore">Explorar el edificio</span></button></div>
+        <ol class="ticks" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The rooms: each one a model that turns as it passes, its real photo, and one tap to walk through it -->
+  <section class="sheet rooms" id="habitaciones" aria-labelledby="rooms-title">
+    <div class="intro">
+      <p class="kick" data-r data-t="roomsKick">Habitaciones</p>
+      <h2 id="rooms-title" data-r style="--d:1" data-t="roomsH">Gírala antes de reservarla</h2>
+      <p class="lead" data-r style="--d:2" data-t="roomsP">Cada habitación, reconstruida en 3D a partir de las fotos del hotel. Gira la maqueta y ábrela para recorrerla por dentro.</p>
+    </div>
+
+    <article class="room" data-room="doble-standard">
+      <div class="media" data-r>
+        <button class="model" type="button" data-tour="doble-standard" data-turn="doble-standard" aria-label="Entrar en 3D: Doble Standard" data-t-aria="enter3dDS"><canvas aria-hidden="true"></canvas><span class="hint"><span data-t="turnHint">Mueve el cursor: la maqueta gira</span></span><span class="go" aria-hidden="true">3D</span></button>
+        <button class="photo" type="button" data-shot="doble-standard/bed-1"><img src="media/photos/doble-standard/bed-1-640.webp" srcset="media/photos/doble-standard/bed-1-640.webp 640w, media/photos/doble-standard/bed-1-1200.webp 1200w" sizes="(max-width: 760px) 40vw, 22vw" width="640" height="428" alt="Doble Standard: las camas y el escritorio" data-t-alt="altDS" loading="lazy" decoding="async"><span data-t="realPhoto">Foto real</span></button>
+      </div>
+      <div class="text">
+        <p class="no">01 <span>/ 04</span></p>
+        <h3>Doble Standard</h3>
+        <p class="meta" data-t="metaDS">18 m² · hasta 2 personas</p>
+        <p data-t="textDS">Dos camas que se juntan o se separan, escritorio, baño con bañera y terraza.</p>
+        <ul class="chips"><li data-t="chBeds">Camas juntas o separadas</li><li data-t="chBath">Baño de Corian con hidromasaje</li><li data-t="chWifi">Escritorio y WiFi gratuito</li><li data-t="chTv">Televisión vía satélite</li><li data-t="chTerrace">Terraza</li></ul>
+        <div class="act"><button class="btn ink" type="button" data-tour="doble-standard" data-t="enter3d">Entrar en 3D</button><a class="btn line" data-book href="https://reservations.hotelemporda.com/hotelemporda.com/es/availability?1=1" rel="noopener" data-t="book">Reservar</a></div>
+      </div>
+    </article>
+
+    <article class="room flip" data-room="doble-superior">
+      <div class="media" data-r>
+        <button class="model" type="button" data-tour="doble-superior" data-turn="doble-superior" aria-label="Entrar en 3D: Doble Superior" data-t-aria="enter3dDSu"><canvas aria-hidden="true"></canvas><span class="hint"><span data-t="turnHint">Mueve el cursor: la maqueta gira</span></span><span class="go" aria-hidden="true">3D</span></button>
+        <button class="photo" type="button" data-shot="doble-superior/terrace-1"><img src="media/photos/doble-superior/terrace-1-640.webp" srcset="media/photos/doble-superior/terrace-1-640.webp 640w, media/photos/doble-superior/terrace-1-1200.webp 1200w" sizes="(max-width: 760px) 40vw, 22vw" width="640" height="428" alt="Doble Superior: la terraza" data-t-alt="altDSu" loading="lazy" decoding="async"><span data-t="realPhoto">Foto real</span></button>
+      </div>
+      <div class="text">
+        <p class="no">02 <span>/ 04</span></p>
+        <h3>Doble Superior</h3>
+        <p class="meta" data-t="metaDSu">18 m² · hasta 2 personas · vistas&nbsp;al&nbsp;Empordà</p>
+        <p data-t="textDSu">Con terraza en la parte posterior del hotel, abierta a la llanura del Alt Empordà y a los Pirineos.</p>
+        <ul class="chips"><li data-t="chBeds">Camas juntas o separadas</li><li data-t="chBath">Baño de Corian con hidromasaje</li><li data-t="chWifi">Escritorio y WiFi gratuito</li><li data-t="chTv">Televisión vía satélite</li></ul>
+        <div class="act"><button class="btn ink" type="button" data-tour="doble-superior" data-t="enter3d">Entrar en 3D</button><a class="btn line" data-book="&amp;il_like=sup" href="https://reservations.hotelemporda.com/hotelemporda.com/es/availability?1=1&amp;il_like=sup" rel="noopener" data-t="book">Reservar</a></div>
+      </div>
+    </article>
+
+    <article class="room" data-room="triple">
+      <div class="media" data-r>
+        <button class="model" type="button" data-tour="triple" data-turn="triple" aria-label="Entrar en 3D: Habitación Triple" data-t-aria="enter3dT"><canvas aria-hidden="true"></canvas><span class="hint"><span data-t="turnHint">Mueve el cursor: la maqueta gira</span></span><span class="go" aria-hidden="true">3D</span></button>
+        <button class="photo" type="button" data-shot="triple/room-1"><img src="media/photos/triple/room-1-640.webp" srcset="media/photos/triple/room-1-640.webp 640w, media/photos/triple/room-1-1200.webp 1200w" sizes="(max-width: 760px) 40vw, 22vw" width="640" height="428" alt="Habitación Triple" data-t-alt="altT" loading="lazy" decoding="async"><span data-t="realPhoto">Foto real</span></button>
+      </div>
+      <div class="text">
+        <p class="no">03 <span>/ 04</span></p>
+        <h3 data-t="nameT">Habitación Triple</h3>
+        <p class="meta" data-t="metaT">18 m² · hasta 3 personas</p>
+        <p data-t="textT">Dos camas y una tercera en su propia alcoba.</p>
+        <ul class="chips"><li data-t="chFamily">Ideal para familias</li><li data-t="chBeds">Camas juntas o separadas</li><li data-t="chBath">Baño de Corian con hidromasaje</li><li data-t="chTv">Televisión vía satélite</li><li data-t="chTerrace">Terraza</li></ul>
+        <div class="act"><button class="btn ink" type="button" data-tour="triple" data-t="enter3d">Entrar en 3D</button><a class="btn line" data-book="&amp;il_like=tpl" href="https://reservations.hotelemporda.com/hotelemporda.com/es/availability?1=1&amp;il_like=tpl" rel="noopener" data-t="book">Reservar</a></div>
+      </div>
+    </article>
+
+    <article class="room flip" data-room="suite">
+      <div class="media" data-r>
+        <button class="model" type="button" data-tour="suite" data-turn="suite" aria-label="Entrar en 3D: Suite" data-t-aria="enter3dS"><canvas aria-hidden="true"></canvas><span class="hint"><span data-t="turnHint">Mueve el cursor: la maqueta gira</span></span><span class="go" aria-hidden="true">3D</span></button>
+        <button class="photo" type="button" data-shot="suite/salon-1"><img src="media/photos/suite/salon-1-640.webp" srcset="media/photos/suite/salon-1-640.webp 640w, media/photos/suite/salon-1-1200.webp 1200w" sizes="(max-width: 760px) 40vw, 22vw" width="640" height="427" alt="Suite: el salón" data-t-alt="altS" loading="lazy" decoding="async"><span data-t="realPhoto">Foto real</span></button>
+      </div>
+      <div class="text">
+        <p class="no">04 <span>/ 04</span></p>
+        <h3>Suite</h3>
+        <p class="meta" data-t="metaS">28 m² · hasta 2 personas</p>
+        <p data-t="textS">Dormitorio y salón separados, dos baños y terraza.</p>
+        <ul class="chips"><li data-t="chShower">Ducha de hidromasaje</li><li data-t="chTub">Bañera</li><li data-t="chTable">Mesa y WiFi gratuito</li><li data-t="chTv">Televisión vía satélite</li><li data-t="chTerrace">Terraza</li></ul>
+        <div class="act"><button class="btn ink" type="button" data-tour="suite" data-t="enter3d">Entrar en 3D</button><a class="btn line" data-book="&amp;il_like=Suite" href="https://reservations.hotelemporda.com/hotelemporda.com/es/availability?1=1&amp;il_like=Suite" rel="noopener" data-t="book">Reservar</a></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3. El Motel -->
+  <section class="sheet motel" id="motel" aria-labelledby="motel-title">
+    <div class="marquee" aria-hidden="true"><div><span>El Motel · Josep Mercader · Figueres · 1961 · </span><span>El Motel · Josep Mercader · Figueres · 1961 · </span></div></div>
+    <div class="cols">
+      <div class="text">
+        <p class="kick" data-r data-t="motelKick">Restaurante El Motel</p>
+        <h2 id="motel-title" data-r style="--d:1" data-t="motelH">Una mesa con historia</h2>
+        <p data-r style="--d:2" data-t="motelP1">Josep Mercader abrió El Motel en 1961 y revolucionó la cocina catalana, creando una escuela. Hoy siguen su escuela Jaume Subirós y su familia. Está en el propio hotel.</p>
+        <p data-r style="--d:3" data-t="motelP2">El comedor, el Salón Josep Pla, la barra y la chimenea, reconstruidos en 3D. Siéntate antes de reservar mesa.</p>
+        <!-- item 10: from the viewer's restaurant copy (rooms/restaurante.js text.*.amenities, bookSub); check against hotelemporda.com before showing -->
+        <ul class="laurels" data-r style="--d:4"><li data-t="aw1">Mencionado en la Guía Michelin</li><li data-t="aw2">Un Sol Guía Repsol</li><li data-t="aw3">Primer Table Distinguée de Logis de Catalunya</li></ul>
+        <p class="hours" data-r style="--d:4" data-t="hours">El Motel: cada día 12:45–15:30&#10;Coffee Shop: desayunos 7:30–12:00&#10;Vermutería en la terraza: mediodía y tarde&#10;Wine Bar: cenas para huéspedes, 20:00–21:30</p>
+        <div class="act" data-r style="--d:5">
+          <button class="btn gold" type="button" data-tour="restaurante" data-t="enterRest">Entrar al restaurante</button>
+          <a class="btn line" href="https://www.hotelemporda.com/es/restaurantes/" rel="noopener" data-t="restLink">Carta y reservas</a>
+        </div>
+      </div>
+      <div class="media" data-r>
+        <button class="model" type="button" data-tour="restaurante" data-turn="restaurante" aria-label="Entrar en 3D: restaurante El Motel" data-t-aria="enter3dR"><canvas aria-hidden="true"></canvas><span class="hint"><span data-t="turnHint">Mueve el cursor: la maqueta gira</span></span><span class="go" aria-hidden="true">3D</span></button>
+      </div>
+    </div>
+    <ul class="plates" aria-label="Fotos del restaurante" data-t-aria="restPhotos">
+      <li class="big" data-r><button type="button" data-shot="restaurante/dining-1"><picture><source media="(max-width: 760px)" srcset="media/photos/restaurante/dining-1-640.webp 640w, media/photos/restaurante/dining-1-800.webp 800w" sizes="78vw"><img src="media/photos/restaurante/dining-1-640.webp" srcset="media/photos/restaurante/dining-1-640.webp 640w, media/photos/restaurante/dining-1-1200.webp 1200w" sizes="(max-width: 760px) 78vw, 46vw" width="640" height="428" alt="" loading="lazy" decoding="async"></picture><span data-t="capDining">El comedor</span></button></li>
+      <li data-r style="--d:1"><button type="button" data-shot="restaurante/salon-1"><picture><source media="(max-width: 760px)" srcset="media/photos/restaurante/salon-1-640.webp 640w, media/photos/restaurante/salon-1-800.webp 800w" sizes="78vw"><img src="media/photos/restaurante/salon-1-640.webp" sizes="(max-width: 760px) 78vw, 23vw" srcset="media/photos/restaurante/salon-1-640.webp 640w, media/photos/restaurante/salon-1-1200.webp 1200w" width="640" height="428" alt="" loading="lazy" decoding="async"></picture><span data-t="capSalon">Salón Josep Pla</span></button></li>
+      <li data-r style="--d:2"><button type="button" data-shot="restaurante/table-1"><picture><source media="(max-width: 760px)" srcset="media/photos/restaurante/table-1-640.webp 640w, media/photos/restaurante/table-1-800.webp 800w" sizes="78vw"><img src="media/photos/restaurante/table-1-640.webp" sizes="(max-width: 760px) 78vw, 23vw" srcset="media/photos/restaurante/table-1-640.webp 640w, media/photos/restaurante/table-1-1200.webp 1200w" width="640" height="428" alt="" loading="lazy" decoding="async"></picture><span data-t="capTable">En la mesa</span></button></li>
+      <li data-r style="--d:3"><button type="button" data-shot="restaurante/bar-1"><picture><source media="(max-width: 760px)" srcset="media/photos/restaurante/bar-1-640.webp 640w, media/photos/restaurante/bar-1-800.webp 800w" sizes="78vw"><img src="media/photos/restaurante/bar-1-640.webp" sizes="(max-width: 760px) 78vw, 23vw" srcset="media/photos/restaurante/bar-1-640.webp 640w, media/photos/restaurante/bar-1-1200.webp 1200w" width="640" height="428" alt="" loading="lazy" decoding="async"></picture><span data-t="capBar">La barra</span></button></li>
+      <li data-r style="--d:4"><button type="button" data-shot="restaurante/fireplace-1"><picture><source media="(max-width: 760px)" srcset="media/photos/restaurante/fireplace-1-640.webp 640w, media/photos/restaurante/fireplace-1-800.webp 800w" sizes="78vw"><img src="media/photos/restaurante/fireplace-1-640.webp" sizes="(max-width: 760px) 78vw, 23vw" srcset="media/photos/restaurante/fireplace-1-640.webp 640w, media/photos/restaurante/fireplace-1-1200.webp 1200w" width="640" height="428" alt="" loading="lazy" decoding="async"></picture><span data-t="capFire">La chimenea</span></button></li>
+    </ul>
+  </section>
+
+  <!-- 4. The place, in numbers that are the hotel's own -->
+  <section class="sheet place" id="lugar" aria-labelledby="place-title">
+    <figure class="facade" data-r>
+      <button type="button" data-shot="triple/facade-1"><picture><source media="(max-width: 760px)" srcset="media/photos/triple/facade-1-640.webp 640w, media/photos/triple/facade-1-800.webp 800w" sizes="calc(100vw - 32px)"><img src="media/photos/triple/facade-1-640.webp" srcset="media/photos/triple/facade-1-640.webp 640w, media/photos/triple/facade-1-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="640" height="428" alt="La fachada del Hotel Empordà" data-t-alt="altFacade" loading="lazy" decoding="async"></picture></button>
+      <figcaption data-t="facadeCap">La fachada, hoy.</figcaption>
+    </figure>
+    <div class="text">
+      <p class="kick" data-r data-t="placeKick">El lugar</p>
+      <h2 id="place-title" data-r style="--d:1" data-t="placeH">Figueres, Alt&nbsp;Empordà</h2>
+      <dl class="facts">
+        <div data-r style="--d:2"><dt>1961</dt><dd data-t="f1">Josep Mercader abre El Motel.</dd></div>
+        <div data-r style="--d:3"><dt>42</dt><dd data-t="f2">Habitaciones: 39 habitaciones y 3 suites.</dd></div>
+      </dl>
+      <button class="btn line" type="button" data-tour="building" data-r style="--d:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span data-t="explore">Explorar el edificio</span></button>
+    </div>
+  </section>
+
+  <!-- 5. Booking -->
+  <section class="sheet book" id="reservar" aria-labelledby="book-title">
+    <p class="kick" data-r data-t="bookKick">Reserva directa</p>
+    <h2 id="book-title" data-r style="--d:1" data-t="bookH">Ya la has visto.&#10;Ahora, duerme en ella.</h2>
+    <ul class="perks" data-r style="--d:2">
+      <li data-t="k1">Mejor precio garantizado</li>
+    </ul>
+    <div class="picker" data-r style="--d:3">
+      <label class="vh" for="pick-main" data-t="roomLabel">Habitación</label>
+      <select id="pick-main" data-pick>
+        <option value="" data-t="allRooms">Todas las habitaciones</option><option value="">Doble Standard</option><option value="&amp;il_like=sup">Doble Superior</option><option value="&amp;il_like=tpl" data-t="nameT">Habitación Triple</option><option value="&amp;il_like=Suite">Suite</option>
+      </select>
+      <a class="btn gold" data-book href="https://reservations.hotelemporda.com/hotelemporda.com/es/availability?1=1" rel="noopener" data-t="avail">Ver disponibilidad</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="cols">
+    <div><b>Hotel Empordà</b><p data-t="footAbout">En Figueres (Girona). 42 habitaciones y el restaurante El Motel.</p></div>
+    <div><h2 data-t="footContact">Contacto</h2><a href="https://www.hotelemporda.com/es/contacto/" rel="noopener" data-t="footWrite">Escríbenos</a><a href="https://reservations.hotelemporda.com/hotelemporda.com/es/availability?1=1" rel="noopener" data-t="footRes">Reservas</a><a href="https://www.hotelemporda.com/es/ofertas/" rel="noopener" data-t="footOffers">Ofertas</a></div>
+    <div><h2 data-t="footHotel">El hotel</h2><a href="https://www.hotelemporda.com/es/galeria/" rel="noopener" data-t="footGallery">Galería</a><a href="https://www.hotelemporda.com/es/sostenibilidad/" rel="noopener" data-t="footSust">Sostenibilidad</a><a href="https://www.hotelemporda.com/static/pdf/legal_es.pdf" rel="noopener" data-t="footLegal">Aviso legal</a></div>
+  </div>
+  <p class="fine" data-t="fine">Propuesta de rediseño: no es la web oficial del hotel (la oficial es hotelemporda.com). Fotos y datos del hotel; recreación 3D orientativa.</p>
+</footer>
+
+<!-- the booking control that follows the visitor after the film -->
+<div class="dock" id="dock">
+  <label class="vh" for="pick-dock" data-t="roomLabel">Habitación</label>
+  <select id="pick-dock" data-pick>
+    <option value="" data-t="allRooms">Todas las habitaciones</option><option value="">Doble Standard</option><option value="&amp;il_like=sup">Doble Superior</option><option value="&amp;il_like=tpl" data-t="nameT">Habitación Triple</option><option value="&amp;il_like=Suite">Suite</option>
+  </select>
+  <a class="btn gold sm" data-book href="https://reservations.hotelemporda.com/hotelemporda.com/es/availability?1=1" rel="noopener" data-t="book">Reservar</a>
+</div>
+
+<dialog id="tour" aria-label="Recorrido 3D" data-t-aria="tourLabel"><button class="x" type="button" data-close><span data-t="close">Cerrar</span> <span aria-hidden="true">✕</span></button><iframe title="Recorrido 3D" data-t-title="tourLabel" allow="fullscreen" allowfullscreen></iframe></dialog>
+<dialog id="shot" aria-label="Foto" data-t-aria="photoLabel"><img alt="" width="1200" height="803"><button class="nav prev" type="button" data-step="-1" aria-label="Foto anterior" data-t-aria="prevPhoto"><span aria-hidden="true">‹</span></button><button class="nav next" type="button" data-step="1" aria-label="Foto siguiente" data-t-aria="nextPhoto"><span aria-hidden="true">›</span></button><p class="count" aria-live="polite"></p><button class="x" type="button" data-close><span data-t="close">Cerrar</span> <span aria-hidden="true">✕</span></button></dialog>
+<div style="position:fixed;left:10px;bottom:10px;z-index:60;padding:5px 10px;border-radius:999px;background:rgba(16,20,18,.78);color:#f3ecdf;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.02em;pointer-events:none">Demo conceptual · no es la web oficial del hotel</div>
+</body>
+</html>

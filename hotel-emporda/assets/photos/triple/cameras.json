@@ -1,0 +1,150 @@
+{
+ "room": "triple",
+ "frame": "rooms/triple.js axes; gauge and scale as stated in docs/measurements/triple.md",
+ "cameras": {
+  "room-1": {
+   "photo": "assets/photos/triple/room-1.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    1.7755,
+    1.2893,
+    2.8737
+   ],
+   "look": [
+    1.7817,
+    1.2893,
+    3.8737
+   ],
+   "up": [
+    -0.00563,
+    0.99998,
+    0.00004
+   ],
+   "yawDeg": 0.357,
+   "rollDeg": -0.322,
+   "f": 556.38,
+   "cx": 650,
+   "cy": 424.43,
+   "rmsPx": 1.25,
+   "residuals": 63,
+   "three": {
+    "fov": 77.3789,
+    "fullW": 1300,
+    "fullH": 891.15,
+    "offsetX": 0,
+    "offsetY": 21.15
+   },
+   "plainView": {
+    "pos": [
+     1.764,
+     1.301,
+     2.846
+    ],
+    "look": [
+     1.788,
+     1.25,
+     5.345
+    ],
+    "fov": 75.65,
+    "rmsPx": 1.58
+   }
+  },
+  "beds-1": {
+   "photo": "assets/photos/triple/beds-1.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    0.5156,
+    1.3278,
+    3.3606
+   ],
+   "look": [
+    1.2582,
+    1.3278,
+    4.0303
+   ],
+   "up": [
+    -0.00994,
+    0.99989,
+    0.01102
+   ],
+   "yawDeg": 47.955,
+   "rollDeg": -0.85,
+   "f": 769.27,
+   "cx": 650,
+   "cy": 408.56,
+   "rmsPx": 1.47,
+   "residuals": 36,
+   "three": {
+    "fov": 61.9148,
+    "fullW": 1300,
+    "fullH": 922.89,
+    "offsetX": 0,
+    "offsetY": 52.89
+   },
+   "plainView": {
+    "pos": [
+     0.402,
+     1.204,
+     3.369
+    ],
+    "look": [
+     2.294,
+     1.209,
+     5.002
+    ],
+    "fov": 57.96,
+    "rmsPx": 3.08
+   }
+  },
+  "alcove-1": {
+   "photo": "assets/photos/triple/alcove-1.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    2.2957,
+    1.2429,
+    2.853
+   ],
+   "look": [
+    2.2453,
+    1.2429,
+    3.8518
+   ],
+   "up": [
+    -0.01106,
+    0.99994,
+    -0.00056
+   ],
+   "yawDeg": -2.89,
+   "rollDeg": -0.635,
+   "f": 851.05,
+   "cx": 650,
+   "cy": 412.78,
+   "rmsPx": 1.66,
+   "residuals": 45,
+   "three": {
+    "fov": 56.4933,
+    "fullW": 1300,
+    "fullH": 914.44,
+    "offsetX": 0,
+    "offsetY": 44.44
+   },
+   "plainView": {
+    "pos": [
+     2.233,
+     1.222,
+     2.745
+    ],
+    "look": [
+     2.144,
+     1.172,
+     5.243
+    ],
+    "fov": 53.16,
+    "rmsPx": 1.93
+   }
+  }
+ }
+}

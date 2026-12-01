@@ -1,0 +1,36 @@
+{
+ "check": {
+  "meshes": 336,
+  "triangles": 148714,
+  "charts": 1955,
+  "layout": "d1c317af"
+ },
+ "size": 4096,
+ "samples": 256,
+ "gain": 1.0,
+ "exposure": 1.0,
+ "day": {
+  "file": "day.jpg",
+  "scale": 1.8009742498397827,
+  "fill": 0.229994997382164,
+  "encoding": "sqrt"
+ },
+ "night": {
+  "file": "night.jpg",
+  "scale": 0.17272837460041046,
+  "fill": 0.04001117870211601,
+  "encoding": "sqrt"
+ },
+ "day_off": {
+  "file": "day_off.jpg",
+  "scale": 1.8009740114212036,
+  "fill": 0.14149726927280426,
+  "encoding": "sqrt"
+ },
+ "night_off": {
+  "file": "night_off.jpg",
+  "scale": 0.049667537212371826,
+  "fill": 0.005373313091695309,
+  "encoding": "sqrt"
+ }
+}

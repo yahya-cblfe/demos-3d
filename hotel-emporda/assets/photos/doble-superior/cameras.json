@@ -1,0 +1,198 @@
+{
+ "room": "doble-superior",
+ "frame": "rooms/doble-superior.js axes; gauge and scale as stated in docs/measurements/doble-superior.md",
+ "cameras": {
+  "bed-1": {
+   "photo": "assets/photos/doble-superior/bed-1.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    0.5383,
+    1.1788,
+    1.2216
+   ],
+   "look": [
+    1.5366,
+    1.1788,
+    1.2801
+   ],
+   "up": [
+    0.00035,
+    0.99998,
+    -0.00596
+   ],
+   "yawDeg": 86.644,
+   "rollDeg": 0.342,
+   "f": 954.1,
+   "cx": 650,
+   "cy": 355.22,
+   "rmsPx": 0.55,
+   "residuals": 11,
+   "three": {
+    "fov": 56.6971,
+    "fullW": 1300,
+    "fullH": 1029.55,
+    "offsetX": 0,
+    "offsetY": 159.55
+   },
+   "plainView": {
+    "pos": [
+     -3.403,
+     0.907,
+     0.418
+    ],
+    "look": [
+     -0.93,
+     0.928,
+     0.781
+    ],
+    "fov": 20.02,
+    "rmsPx": 0.56
+   }
+  },
+  "bed-2": {
+   "photo": "assets/photos/doble-superior/bed-2.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    0.8104,
+    0.9898,
+    -0.1819
+   ],
+   "look": [
+    1.4697,
+    0.9898,
+    0.57
+   ],
+   "up": [
+    -0.01358,
+    0.99984,
+    0.01191
+   ],
+   "yawDeg": 41.249,
+   "rollDeg": -1.035,
+   "f": 1074.24,
+   "cx": 650,
+   "cy": 430.63,
+   "rmsPx": 2.07,
+   "residuals": 13,
+   "three": {
+    "fov": 44.4898,
+    "fullW": 1300,
+    "fullH": 878.74,
+    "offsetX": 0,
+    "offsetY": 8.74
+   },
+   "plainView": {
+    "pos": [
+     0.916,
+     1.033,
+     -0.344
+    ],
+    "look": [
+     2.463,
+     0.982,
+     1.619
+    ],
+    "fov": 41.71,
+    "rmsPx": 3.36
+   }
+  },
+  "bed-3": {
+   "photo": "assets/photos/doble-superior/bed-3.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    1.4645,
+    0.9814,
+    0.269
+   ],
+   "look": [
+    2.1979,
+    0.9814,
+    0.9488
+   ],
+   "up": [
+    0.0074,
+    0.99994,
+    -0.00798
+   ],
+   "yawDeg": 47.176,
+   "rollDeg": 0.624,
+   "f": 667.36,
+   "cx": 650,
+   "cy": 469.84,
+   "rmsPx": 2.76,
+   "residuals": 11,
+   "three": {
+    "fov": 70.2933,
+    "fullW": 1300,
+    "fullH": 939.68,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "plainView": {
+    "pos": [
+     1.367,
+     0.965,
+     0.334
+    ],
+    "look": [
+     3.271,
+     1.123,
+     1.947
+    ],
+    "fov": 66.32,
+    "rmsPx": 3.08
+   }
+  },
+  "bed-4": {
+   "photo": "assets/photos/doble-superior/bed-4.jpg",
+   "W": 1300,
+   "H": 870,
+   "pos": [
+    0.6466,
+    0.9481,
+    3.3767
+   ],
+   "look": [
+    1.379,
+    0.9481,
+    2.6958
+   ],
+   "up": [
+    0.00144,
+    1,
+    0.00155
+   ],
+   "yawDeg": 132.911,
+   "rollDeg": -0.121,
+   "f": 1284.65,
+   "cx": 650,
+   "cy": 474.31,
+   "rmsPx": 0.88,
+   "residuals": 11,
+   "three": {
+    "fov": 40.5297,
+    "fullW": 1300,
+    "fullH": 948.62,
+    "offsetX": 0,
+    "offsetY": 0
+   },
+   "plainView": {
+    "pos": [
+     0.572,
+     0.943,
+     3.431
+    ],
+    "look": [
+     2.406,
+     1.02,
+     1.733
+    ],
+    "fov": 36.24,
+    "rmsPx": 0.89
+   }
+  }
+ }
+}

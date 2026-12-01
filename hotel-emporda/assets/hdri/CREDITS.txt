@@ -1,0 +1,8 @@
+day.hdr — Poly Haven “Syferfontein 18d Clear (puresky)”, CC0.
+https://polyhaven.com/a/syferfontein_18d_clear_puresky
+Used only as a reflection / image-based light probe. The terrace
+view itself stays the hotel photograph.
+The sun disc is clamped to luminance 8 (tools/clamp-hdri.py, original kept
+as day_source.hdr): the viewer's direct sun is a DirectionalLight, and the
+physical disc (133 000× the sky) mirrored off glossy wood as blown white
+patches. lighthouse_8k.hdr is an unclamped copy of the same probe.
